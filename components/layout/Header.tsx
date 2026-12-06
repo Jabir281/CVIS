@@ -13,12 +13,12 @@ export function Header({ site }: { site: Pick<Site, 'name' | 'fullName' | 'insti
     <header className="site-header"><div className="container header-inner">
       <Link href="/" className="wordmark" aria-label="CVIS Laboratory homepage"><Image className="wordmark-logo" src={site.media.logo} alt="CVIS" width={160} height={64} sizes="(max-width: 700px) 96px, 160px" /><span><strong>{site.name}</strong><small>{site.fullName}</small></span></Link>
       <nav aria-label="Main navigation" className="desktop-nav">{site.navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>
-      <div className="header-actions"><a className="button button-outline" href="/#contact">Contact Lab</a><a className="button button-yellow" href="/#join">Join Laboratory</a></div>
+      <div className="header-actions"><Link className="button button-outline" href="/#contact">Contact Lab</Link><Link className="button button-yellow" href="/#join">Join Laboratory</Link></div>
       <details ref={menu} className="mobile-menu" onKeyDown={(event) => {
         if (event.key === 'Escape' && menu.current?.open) { close(); menu.current.querySelector('summary')?.focus(); }
       }}><summary>Menu</summary><nav aria-label="Mobile navigation" onClick={(event) => { if ((event.target as HTMLElement).closest('a')) close(); }}>
         {site.navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
-        <a href="/#join">Join Laboratory</a><a href="/#contact">Contact Lab</a>
+        <Link href="/#join">Join Laboratory</Link><Link href="/#contact">Contact Lab</Link>
       </nav></details>
     </div></header>
   </>;

@@ -1,13 +1,14 @@
 node_modules
 .next
 .cache
+.agents
 design
 reference
 docs
 AGENTS.md
 README_START.md
 START_HERE_EASY_GUIDE.md
-pnpm-lock.yaml
+package-lock.json
 next-env.d.ts
 playwright-report
 test-results
