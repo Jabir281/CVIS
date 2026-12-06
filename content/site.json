@@ -2,6 +2,13 @@
   "name": "CVIS Laboratory",
   "fullName": "Computer Vision and Intelligent Systems Research Lab",
   "institution": "BRAC University",
+  "media": {
+    "logo": "https://res.cloudinary.com/ttja25gl/image/upload/f_auto,q_auto,w_640/v1796551340/cvis-logo.png",
+    "portraits": {
+      "asa": "https://res.cloudinary.com/ttja25gl/image/upload/f_auto,q_auto,w_480/v1796551367/asa.png",
+      "gra": "https://res.cloudinary.com/ttja25gl/image/upload/f_auto,q_auto,w_480/v1796551369/gra.png"
+    }
+  },
   "previewNotice": "Development preview · Content and institutional identity pending CVIS review",
   "hero": {
     "title": "Advancing Spatial Intelligence & Computational Vision",

@@ -9,6 +9,7 @@ export type Site = {
   name: string;
   fullName: string;
   institution: string;
+  media: { logo: string; portraits: { asa: string; gra: string } };
   previewNotice: string;
   hero: { title: string; summary: string; status: 'draft' };
   navigation: { label: string; href: string }[];
@@ -61,6 +62,13 @@ export function parseSite(input: unknown): Site {
   const value = record(input);
   const hero = record(value.hero);
   const publication = record(value.publication);
+  const media = record(value.media);
+  const portraits = record(media.portraits);
+  const cloudinaryAsset = (candidate: unknown): string => {
+    const url = new URL(text(candidate, 500));
+    if (url.protocol !== 'https:' || url.hostname !== 'res.cloudinary.com' || url.pathname.split('/')[1] !== 'ttja25gl' || !url.pathname.includes('/image/upload/f_auto,q_auto,')) throw new Error('Unapproved Cloudinary media URL');
+    return url.href;
+  };
   const research = list(value.research).map((item): Research => {
     const row = record(item);
     const id = text(row.id, 80);
@@ -70,6 +78,7 @@ export function parseSite(input: unknown): Site {
   if (new Set(research.map((item) => item.id)).size !== research.length) throw new Error('Duplicate research ID');
   return {
     name: text(value.name), fullName: text(value.fullName), institution: text(value.institution), previewNotice: text(value.previewNotice),
+    media: { logo: cloudinaryAsset(media.logo), portraits: { asa: cloudinaryAsset(portraits.asa), gra: cloudinaryAsset(portraits.gra) } },
     hero: { title: text(hero.title), summary: text(hero.summary), status: draft(hero.status) },
     research,
     navigation: list(value.navigation, 10).map((item) => {
