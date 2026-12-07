@@ -1,0 +1,319 @@
+[
+  {
+    "slug": "md-ashraful-alam",
+    "name": "Dr. Md. Ashraful Alam",
+    "designation": "Associate Professor",
+    "role": "CVIS Lab Director",
+    "department": "Department of Computer Science and Engineering",
+    "portraitApproval": "NEEDS_APPROVAL",
+    "leadershipSource": "https://cvis.bracu.ac.bd/people/",
+    "verifiedOn": "2026-12-07",
+    "status": "draft",
+    "summary": "He studies computer vision, image processing and 3D imaging, with applications in medical image analysis, industrial inspection and immersive displays.",
+    "portrait": "asa",
+    "contact": {
+      "email": "ashraful.alam@bracu.ac.bd",
+      "office": "Level 4, Room 4G24, Kha-224 Merul Badda, Dhaka 1212",
+      "extension": "1918"
+    },
+    "academicLinks": [
+      {
+        "label": "BRAC University",
+        "url": "https://www.bracu.ac.bd/about/people/md-ashraful-alam-phd"
+      },
+      {
+        "label": "BRACU CSE",
+        "url": "https://cse.bracu.ac.bd/faculty_profile/164/dr_md_ashraful_alam"
+      },
+      {
+        "label": "Scopus",
+        "url": "https://www.scopus.com/authid/detail.uri?authorId=57213590057"
+      },
+      {
+        "label": "IEEE",
+        "url": "https://ieeexplore.ieee.org/author/37086639732"
+      }
+    ],
+    "scholarUrl": "https://scholar.google.com/citations?hl=en&user=-o17Jo0AAAAJ",
+    "biography": [
+      "Dr. Md. Ashraful Alam is an associate professor in Computer Science and Engineering at BRAC University and a director of the CVIS Research Lab. His research combines computer vision and machine learning to analyze images, with work spanning medical imaging, machine vision for industrial inspection, and 3D display and imaging systems.",
+      "He earned his doctorate at Chungbuk National University in South Korea and continued there as a postdoctoral researcher before joining BRAC University. His BRACU research includes improving image consistency across weather and lighting conditions, recognizing handwritten Bangla and converting it to Braille, and studying readability in virtual reality. He has also served as a journal reviewer, editorial board member and guest editor."
+    ],
+    "sections": {
+      "education": [
+        "Doctor of Engineering in Computer and Communication Engineering, Chungbuk National University, South Korea, 2015",
+        "MSc in Electrical and Electronic Engineering, Islamic University, Bangladesh, 2006 (examination held in 2007)",
+        "BSc in Electrical and Electronic Engineering, Islamic University, Bangladesh, 2005 (examination held in 2006)"
+      ],
+      "experience": [
+        "Associate Professor, Department of Computer Science and Engineering, BRAC University",
+        "Postdoctoral researcher, School of Information and Communication Engineering, Chungbuk National University",
+        "Visiting scholar at Chungbuk National University, 2020. Hosted by the same university’s OIP Lab as a foreign expert in 2017.",
+        "External PhD thesis examiner for the University of New South Wales in 2018 and GITAM University in 2017"
+      ],
+      "interests": [
+        "Computer vision, image processing and color normalization",
+        "Machine learning, deep learning and vision-language models",
+        "Medical image and data analysis",
+        "3D vision, integral imaging and displays",
+        "Machine vision for industrial automation",
+        "Virtual and augmented reality"
+      ],
+      "awards": [
+        "Early Career Research Award, IEEE CSDE, 2020",
+        "OIP Lab Merit Award, Chungbuk National University, 2015",
+        "BK21 Best Student Award, 2014, and BK21 doctoral scholarship, 2010–2015",
+        "Outstanding Student Paper Award, SID Display Week, 2011"
+      ],
+      "activities": [
+        "Memberships listed by BRAC University include IEEE, SPIE and the Society for Information Display.",
+        "Lead guest editor for a 2014 special issue on 3D display and imaging and editorial board member from 2014 to 2018 at the Journal of Electrical and Electronic Engineering.",
+        "Reviewer for Applied Optics and the Journal of Electrical and Electronic Engineering.",
+        "Organizing chair of the International Workshop on Computer Vision and Intelligent Systems in 2019 and invited speaker at the IEEE Computer Society Bangladesh Chapter Symposium in 2024."
+      ],
+      "courses": [
+        "Undergraduate courses include CSE463 Computer Vision, CSE423 Computer Graphics, CSE320 Data Communications and CSE360 Computer Interfacing.",
+        "Also taught CSE341 Microprocessors, CSE260 Digital Logic Design and CSE101 Introduction to Computer Science.",
+        "Graduate courses include CSE754 Deep Learning for Computer Vision, CSE720 Computer Graphics and Animation, CSE719 Speech Recognition and CSE714 Multimedia Systems."
+      ]
+    },
+    "publications": {
+      "verifiedOn": "2026-12-07",
+      "latestTen": true,
+      "items": [
+        {
+          "title": "LeukocyteNet: An Explainable Transfer-Transformer Fusion Learning Model for Leukocyte Classification",
+          "authors": "Tasnim Sakib Apon, Md Golam Rabiul Alam, Md Tanzim Reza, Sangita Baidya, Mohammad F Tahmid, Md Ashraful Alam, Farhan Faruk, HM Sarwer Alam, Muhammad Almoyad, Khondokar Fida Hasan, Mohammad Ali Moni",
+          "venue": "Emerging Science Journal",
+          "year": 2026,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-o17Jo0AAAAJ&sortby=pubdate&citation_for_view=-o17Jo0AAAAJ:5LPo_wSKItgC"
+        },
+        {
+          "title": "Leveraging CNN-ViT Hybrid Model For Enhanced AI Generated Image Detection",
+          "authors": "Md Tareq Zaman, Ziyan Shirin Raha, Md Ashraful Alam",
+          "venue": "2025 28th International Conference on Computer and Information Technology (ICCIT)",
+          "year": 2025,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-o17Jo0AAAAJ&sortby=pubdate&citation_for_view=-o17Jo0AAAAJ:4QKQTXcH0q8C"
+        },
+        {
+          "title": "Normalizing images in various weather and lighting conditions using ColorPix2Pix generative adversarial network",
+          "authors": "Sanjida Tasnim, Ashif Mahmud Mostafa, Azmain Morshed, Namreen Shaiyaz, Shakib Mahmud Dipto, Saad Aloteibi, Mohammad Ali Moni, Md Golam Rabiul Alam, Md Ashraful Alam",
+          "venue": "Scientific Reports",
+          "year": 2025,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-o17Jo0AAAAJ&sortby=pubdate&citation_for_view=-o17Jo0AAAAJ:9LpHyFPp1DQC"
+        },
+        {
+          "title": "A vision transformer-based hybrid neural architecture for automated handwritten Bangla character recognition and braille conversion",
+          "authors": "Touseef Saleh Bin Ahmed, Tawhidur Rahman, Shammo Biswas, Saifur Rahman Sabuj, Mohammed Belal Bhuian, Mohammad Ali Moni, Md Ashraful Alam",
+          "venue": "Knowledge-Based Systems",
+          "year": 2025,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-o17Jo0AAAAJ&sortby=pubdate&citation_for_view=-o17Jo0AAAAJ:cB__R-XWw9UC"
+        },
+        {
+          "title": "An Interpretable Transformer-Based Approach to Classify Malaria from Blood Cell Images",
+          "authors": "Shakib Mahmud Dipto, Mehafuza Islam, S.M Abdulla Al Mamun, Md. Kaviul Hossain, A M Esfar-E-Alam, Md. Ashraful Alam",
+          "venue": "2024 International Conference on Sustainable Technology and Engineering (i-COSTE)",
+          "year": 2024,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-o17Jo0AAAAJ&sortby=pubdate&citation_for_view=-o17Jo0AAAAJ:3vbIHxFL9FgC"
+        },
+        {
+          "title": "Comparative Study of Deep Learning Models for Autism Diagnosis in Children Using Image Analysis",
+          "authors": "Mahmudul Hassan, Tania Sultana Tamanna, Razin Sumyta Monsoor, Shehrin Hoque, Rageeb Mohammad Ridwan, Md. Ashraful Alam",
+          "venue": "2024 IEEE International Women in Engineering (WIE) Conference on Electrical and Computer Engineering (WIECON-ECE)",
+          "year": 2024,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-o17Jo0AAAAJ&sortby=pubdate&citation_for_view=-o17Jo0AAAAJ:nWoA1JPTheMC"
+        },
+        {
+          "title": "A lightweight deep learning method to identify different types of cervical cancer",
+          "authors": "Md. Humaion Kabir Mehedi, Moumita Khandaker, Shaneen Ara, Md. Ashraful Alam, M. F. Mridha, Zeyar Aung",
+          "venue": "Scientific Reports",
+          "year": 2024,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-o17Jo0AAAAJ&sortby=pubdate&citation_for_view=-o17Jo0AAAAJ:DquSII9TDu4C"
+        },
+        {
+          "title": "3D brain image segmentation using 3D tiled convolution neural networks",
+          "authors": "Md Mahibul Haque, Jobeda Khanam Ria, Fahad Al Mannan, Sadman Majumder, Md Reaz Uddin, Mahjabeen Tamanna Abed, Md Ashraful Alam",
+          "venue": "Pattern Recognition and Prediction XXXV",
+          "year": 2024,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-o17Jo0AAAAJ&sortby=pubdate&citation_for_view=-o17Jo0AAAAJ:JH5k92_tO-AC"
+        },
+        {
+          "title": "Exploring the Impact of Display Field-of-view and Display Type on Text Readability and Visual Text Search on Large Displays in Virtual Reality: Impact of Display Field-of-view and Type on Text Readability and Search in Large VR Displays",
+          "authors": "Samiha Sultana, Md. Ashraful Alam",
+          "venue": "Proceedings of the 50th Graphics Interface Conference",
+          "year": 2024,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-o17Jo0AAAAJ&sortby=pubdate&citation_for_view=-o17Jo0AAAAJ:3lUAU8Oskd0C"
+        },
+        {
+          "title": "Investigating the Effects of Display Layouts on Text Readability in Virtual Reality",
+          "authors": "Samiha Sultana, Ashraful Alam",
+          "venue": "2024 IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW)",
+          "year": 2024,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=-o17Jo0AAAAJ&sortby=pubdate&citation_for_view=-o17Jo0AAAAJ:Oo1CbQkBAzEC"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "md-golam-rabiul-alam",
+    "name": "Dr. Md. Golam Rabiul Alam",
+    "designation": "Professor",
+    "role": "CVIS Lab Director",
+    "department": "Department of Computer Science and Engineering",
+    "portraitApproval": "NEEDS_APPROVAL",
+    "leadershipSource": "https://cvis.bracu.ac.bd/people/",
+    "verifiedOn": "2026-12-07",
+    "status": "draft",
+    "summary": "He studies machine learning and edge computing for connected systems, with applications in health informatics, affective computing and image analysis.",
+    "portrait": "gra",
+    "contact": {
+      "email": "rabiul.alam@bracu.ac.bd",
+      "office": "Level 4, Room 4G23, Kha-224 Merul Badda, Dhaka 1212",
+      "extension": "1910"
+    },
+    "academicLinks": [
+      {
+        "label": "BRAC University",
+        "url": "https://www.bracu.ac.bd/about/people/md-golam-rabiul-alam-phd"
+      },
+      {
+        "label": "BRACU CSE",
+        "url": "https://cse.bracu.ac.bd/faculty_profile/113/dr_md_golam_rabiul_alam"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0000-0002-9054-7557"
+      },
+      {
+        "label": "Scopus",
+        "url": "https://www.scopus.com/authid/detail.uri?authorId=26434126600"
+      },
+      {
+        "label": "IEEE",
+        "url": "https://ieeexplore.ieee.org/author/37065407300"
+      }
+    ],
+    "scholarUrl": "https://scholar.google.com/citations?user=t4GrJR4AAAAJ&hl=en",
+    "biography": [
+      "Dr. Md. Golam Rabiul Alam is a professor in Computer Science and Engineering at BRAC University and a director of the CVIS Research Lab. His research examines how connected devices and machine learning can support healthcare and assistive environments. It also covers affective computing, which studies how systems recognize and respond to human emotion, and how edge and cloud systems share computation.",
+      "He completed a doctorate in Computer Engineering at Kyung Hee University in South Korea and held a postdoctoral research fellowship there. His earlier teaching appointments were at International Islamic University Chittagong. His work includes registered patents in ambient assisted living and mobile computing, and he has reviewed for IEEE journals and international networking conferences."
+    ],
+    "sections": {
+      "education": [
+        "PhD in Computer Engineering, Kyung Hee University, South Korea, 2017",
+        "Master’s in Information Technology, University of Dhaka, 2011",
+        "Bachelor’s in Computer Science and Engineering, Khulna University, 2001"
+      ],
+      "experience": [
+        "Professor, Department of Computer Science and Engineering, BRAC University",
+        "Postdoctoral research fellow in Computer Science and Engineering, Kyung Hee University, 2017–2018",
+        "Assistant Professor, International Islamic University Chittagong, 2006–2012",
+        "Lecturer, International Islamic University Chittagong, 2003–2006"
+      ],
+      "interests": [
+        "Healthcare IoT and mental health informatics",
+        "Ambient intelligence and affective computing",
+        "Mobile cloud and edge computing",
+        "Machine learning, deep learning and reinforcement learning",
+        "Medical and UAV image processing",
+        "Data science and big data analytics"
+      ],
+      "awards": [
+        "Best research paper awards at KIISE and Korea Computer Congress, 2015, and the Korean Network Operations and Management Conference, 2014",
+        "Brain Korea 21+ postdoctoral fellowship",
+        "Kyung Hee University Presidency Scholarship for doctoral study, 2012–2016"
+      ],
+      "patents": [
+        "Emergency psychiatric-state prediction for ambient assisted living, patent 10-1710752, registered 21 February 2017",
+        "Multi-agent code offloading in mobile fog computing, patent 10-1773593, registered 25 August 2017",
+        "Context-aware content delivery for quality of service in mobile cloud computing, patent 10-1585775, registered 8 January 2016"
+      ],
+      "activities": [
+        "BRAC University lists memberships in the IEEE Computer Society and IEEE societies for consumer and industrial electronics.",
+        "Reviewed for IEEE Communications Magazine, IEEE Transactions on Network and Service Management and IEEE Access, among other venues.",
+        "Served on the technical program committee of the International Conference on Computer and Applications."
+      ],
+      "courses": [
+        "BRAC University undergraduate teaching includes CSE422 Artificial Intelligence, CSE420 Compiler Design and CSE101 Introduction to Computer Science.",
+        "Laboratory courses include programming, data communications, computer interfacing and computer graphics.",
+        "Other appointments included undergraduate teaching in algorithms, programming, computer graphics, networks and image processing, and postgraduate teaching in machine learning, expert systems and management information systems."
+      ]
+    },
+    "publications": {
+      "verifiedOn": "2026-12-07",
+      "latestTen": true,
+      "items": [
+        {
+          "title": "Which Floods Should We Label? Environment-Aware Event Selection for Data-Efficient Flood Mapping",
+          "authors": "Shammo Biswas, Md. Fahmid-Ul-Alam Juboraj, Md. Golam Rabiul Alam, Md. Ashraful Alam",
+          "venue": "arXiv preprint arXiv:2612.00052",
+          "year": 2026,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=t4GrJR4AAAAJ&sortby=pubdate&citation_for_view=t4GrJR4AAAAJ:BrOSOlqYqPUC"
+        },
+        {
+          "title": "DhakaSense: A Multimodal Driving Dataset and Benchmark for Dense, Heterogeneous Traffic in Dhaka",
+          "authors": "Mollah Md Saif, Hironmoy Roy Rudra, Zamiul Rashid, Debjoty Bhowmik, MD Rafid Khan, Md Golam Rabiul Alam, Md. Khalilur Rhaman",
+          "venue": "arXiv preprint arXiv:2611.35184",
+          "year": 2026,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=t4GrJR4AAAAJ&sortby=pubdate&citation_for_view=t4GrJR4AAAAJ:5bg8sr1QxYwC"
+        },
+        {
+          "title": "HESTIA: Temporally Consistent 3D Annotation of Dense Urban Traffic with Vision Language Verification",
+          "authors": "Zamiul Rashid, Mollah Md Saif, Hironmoy Roy Rudra, Debjoty Bhowmik, Md. Rafid Khan, Shahriar Hossain, Md Khalilur Rhaman, Md. Golam Rabiul Alam",
+          "venue": "arXiv preprint arXiv:2611.35146",
+          "year": 2026,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=t4GrJR4AAAAJ&sortby=pubdate&citation_for_view=t4GrJR4AAAAJ:kzcSZmkxUKAC"
+        },
+        {
+          "title": "Benchmarking Geospatial Foundation Models under Calibrated Label Errors",
+          "authors": "Mollah Md Saif, Showrin Rahman, Anindya Majumder, Sowad Rahman, Md. Golam Rabiul Alam",
+          "venue": "arXiv preprint arXiv:2611.30215",
+          "year": 2026,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=t4GrJR4AAAAJ&sortby=pubdate&citation_for_view=t4GrJR4AAAAJ:kF1pexMAQbMC"
+        },
+        {
+          "title": "Band-Separated Redundant Communication for a Mars-Analog Rover",
+          "authors": "Zamiul Rashid, Akid Anis, Tanzim Ahmed, Md. Golam Rabiul Alam, Md. Khalilur Rhaman",
+          "venue": "arXiv preprint arXiv:2611.02131",
+          "year": 2026,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=t4GrJR4AAAAJ&sortby=pubdate&citation_for_view=t4GrJR4AAAAJ:raTqNPD5sRQC"
+        },
+        {
+          "title": "HierarchiRetina: A Diabetic Retinopathy Screening and Grading Cascade with Heterogeneous Mixture-of-Experts Lesion Segmentation",
+          "authors": "Md Asif Uddin, Niloy Farhan, Rafeed Rahman, Md. Golam Rabiul Alam",
+          "venue": "arXiv preprint arXiv:2610.17933",
+          "year": 2026,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=t4GrJR4AAAAJ&sortby=pubdate&citation_for_view=t4GrJR4AAAAJ:ziOE8S1-AIUC"
+        },
+        {
+          "title": "ProtoKAN+ KD: Kolmogorov-Arnold Networks Meet Knowledge Distillation For Resource-Constrained IoT Cyber Resilience",
+          "authors": "Sumit Howlader Dipro, Md Shirajum Munir, Md Golam Rabiul Alam, Xu Tao",
+          "venue": "IEEE Internet of Things Journal",
+          "year": 2026,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=t4GrJR4AAAAJ&sortby=pubdate&citation_for_view=t4GrJR4AAAAJ:w1MjKQ0l0TYC"
+        },
+        {
+          "title": "Minimizing the Effect of Sleep Deprivation in the Forward-Forward Algorithm",
+          "authors": "Joy Datta, Puja Saha, Rawhatur Rabbi, Nafiz Imtiaz Rafin, Swakkhar Shatabda, Md Golam Rabiul Alam, Chad Mourning",
+          "venue": "International Conference on Pattern Recognition",
+          "year": 2026,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=t4GrJR4AAAAJ&sortby=pubdate&citation_for_view=t4GrJR4AAAAJ:ce2CqMG-AY4C"
+        },
+        {
+          "title": "From Convolution to Attention and Beyond: A Systematic Review of Modern Vision Architectures",
+          "authors": "Amitabha Chakrabarty, Azwad Aziz, Anika Tahsin, Nazihah Islam Nawreen, Md Golam Rabiul Alam, Siti Sarah Binti Maidin",
+          "venue": "IEEE Access",
+          "year": 2026,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=t4GrJR4AAAAJ&sortby=pubdate&citation_for_view=t4GrJR4AAAAJ:QyXJ3EUuO1IC"
+        },
+        {
+          "title": "Unlearning to Protect: A Distilled Reinforcement Learning Framework with Privacy-Preserving Feature Unlearning and XAI for IoT Security",
+          "authors": "Md. Nahid Hasan, Md. Golam Rabiul Alam",
+          "venue": "arXiv preprint arXiv:2607.07635",
+          "year": 2026,
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=t4GrJR4AAAAJ&sortby=pubdate&citation_for_view=t4GrJR4AAAAJ:HhcuHIWmDEUC"
+        }
+      ]
+    }
+  }
+]

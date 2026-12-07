@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { parseSite, parseGoal, safeSource } from '../lib/content/schema.ts';
+import { parseFaculty, parseSite, parseGoal, safeSource } from '../lib/content/schema.ts';
 
 const raw = JSON.parse(await readFile(new URL('../content/site.json', import.meta.url), 'utf8'));
 const goal = JSON.parse(await readFile(new URL('../content/goal.json', import.meta.url), 'utf8'));
+const rawFaculty = JSON.parse(await readFile(new URL('../content/faculty.json', import.meta.url), 'utf8'));
 
 test('the authoritative content loads and excludes unexpected private fields', () => {
   const site = parseSite({ ...raw, privateReviewer: 'synthetic-test-only' });
@@ -33,4 +34,30 @@ test('preview claims cannot silently become published or lose the review notice'
   assert.throws(() => parseGoal({ ...goal, approvalStatus: 'APPROVED' }));
   assert.throws(() => parseGoal({ ...goal, reviewNotice: 'Official laboratory mission' }));
   assert.throws(() => parseGoal({ ...goal, stages: ['Apply', 'Observe', 'Understand'] }));
+});
+
+test('faculty records have distinct routes, portrait references and Scholar bibliographies', () => {
+  const faculty = parseFaculty(rawFaculty, parseSite(raw).media.portraits);
+  assert.deepEqual(faculty.map(({ slug }) => slug), ['md-ashraful-alam', 'md-golam-rabiul-alam']);
+  for (const person of faculty) {
+    assert.equal(person.portraitApproval, 'NEEDS_APPROVAL');
+    assert.equal(person.publications.latestTen, true);
+    assert.equal(person.publications.items.length, 10);
+    assert.equal(person.publications.items[0].year, 2026);
+    const years = person.publications.items.map(({ year }) => year);
+    assert.deepEqual(years, [...years].sort((a, b) => b - a));
+  }
+});
+
+test('faculty validation rejects cross-account links, duplicates and incomplete latest-ten claims', () => {
+  const portraits = parseSite(raw).media.portraits;
+  const [first, second] = rawFaculty;
+  const { items } = first.publications;
+  const validate = (papers, latestTen = true) =>
+    parseFaculty([{ ...first, publications: { ...first.publications, latestTen, items: papers } }], portraits);
+  assert.throws(() => validate([second.publications.items[0], ...items.slice(1)]), /mismatched/);
+  assert.throws(() => validate([items[0], items[0], ...items.slice(2)]), /Duplicate/);
+  assert.throws(() => validate(items.slice(1)), /Incomplete/);
+  assert.doesNotThrow(() => validate([], false));
+  assert.throws(() => parseFaculty([{ ...first, portrait: 'unreviewed' }], portraits), /portrait/);
 });

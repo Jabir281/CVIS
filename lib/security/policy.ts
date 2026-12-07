@@ -6,7 +6,7 @@ export function contentSecurityPolicy(nonce: string, development = false): strin
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${development ? " 'unsafe-eval'" : ''}`,
     `style-src 'self' 'nonce-${nonce}'`,
     "style-src-attr 'none'",
-    "img-src 'self' data:",
+    "img-src 'self' data: https://res.cloudinary.com/ttja25gl/image/upload/",
     "font-src 'self'",
     `connect-src 'self'${development ? ' ws://127.0.0.1:* ws://localhost:*' : ''}`,
     "object-src 'none'",

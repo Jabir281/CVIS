@@ -8,6 +8,10 @@ test('production CSP binds scripts to a valid nonce and denies framing and eval'
   assert.match(policy, /frame-ancestors 'none'/);
   assert.match(policy, /object-src 'none'/);
   assert.match(policy, /style-src-attr 'none'/);
-  assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval|https:/);
+  assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
+  const directives = policy.split('; ');
+  assert.deepEqual(directives.filter((directive) => directive.includes('https:')), [
+    "img-src 'self' data: https://res.cloudinary.com/ttja25gl/image/upload/",
+  ]);
   assert.throws(() => contentSecurityPolicy("bad';script-src *"));
 });

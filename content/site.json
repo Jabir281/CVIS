@@ -37,7 +37,6 @@
     "status": "draft",
     "notice": "Legacy article title retained for migration review. Authors, venue, year, DOI and results have not been verified; citation and download actions are withheld."
   },
-  "groups": ["Faculty & directors", "Researchers & students", "Alumni"],
   "facilities": ["Research spaces", "Computing resources", "Imaging & experimental equipment", "Collaborative workspaces"],
   "legacyContact": "https://cvis.bracu.ac.bd/contact/",
   "legacyJoin": "https://cvis.bracu.ac.bd/join-us/"
