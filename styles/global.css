@@ -116,18 +116,25 @@ button:disabled { opacity: 0.6; cursor: default; }
 .poster-gold { fill: var(--color-yellow); }
 .poster-scan { stroke: var(--color-yellow); stroke-width: 2; fill: var(--color-yellow); fill-opacity: 0.1; }
 .brain-poster { fill: var(--color-brain); stroke: var(--color-blue-secondary); }
-.scene-controls { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
-.scene-controls button { padding: 0.45rem 0.7rem; background: var(--color-white); color: var(--color-blue); font-size: 0.78rem; }
-.scene-controls button:hover { background: var(--color-blue); color: var(--color-white); }
-.scene-status, .scene-figure figcaption { font-size: 0.78rem; line-height: 1.5; text-align: center; color: var(--color-muted); margin: 0.65rem 0 0; }
-.scene-description { margin-block: 0.8rem; font-size: 0.875rem; text-align: center; }
-.stage-controls { display: flex; gap: 0.5rem; justify-content: center; border: 0; padding: 0; margin: 0; flex-wrap: wrap; }
-.stage-controls legend { font-size: 0.8rem; color: var(--color-muted); text-align: center; margin-bottom: 0.6rem; }
-.stage-controls label { position: relative; cursor: pointer; }
-.stage-controls input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.stage-controls span { display: block; border: 1px solid var(--color-control-border); border-radius: var(--radius-button); padding: 0.65rem; color: var(--color-blue); font-size: 0.8rem; min-height: var(--control-min-size); }
-.stage-controls input:checked + span { background: var(--color-blue); color: var(--color-white); }
-.stage-controls input:focus-visible + span { outline: 3px solid var(--color-blue); outline-offset: 3px; }
+.scene-figure figcaption { font-size: 0.78rem; line-height: 1.5; text-align: center; color: var(--color-muted); margin: 0.45rem auto 0; max-width: 38ch; }
+.motion-preference { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-min-size); cursor: pointer; }
+.motion-preference input { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--color-blue); }
+
+.research-collaborations { padding-block: clamp(2.5rem, 4vw, 4rem); }
+.research-collaborations h2 { margin-bottom: var(--space-2); }
+.collaborations-viewport { overflow: hidden; border-block: 1px solid var(--color-border); background: var(--color-background); }
+.collaborations-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); margin: 0; padding: 0; list-style: none; }
+.collaborations-list li { display: grid; place-items: center; min-height: 5.5rem; padding: var(--space-3) var(--space-4); color: var(--color-blue); text-align: center; font-weight: 700; }
+.collaborations-copy { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(:has(#pause-animations:checked)) .collaborations-track { display: flex; width: max-content; animation: collaborations-scroll 45s linear infinite; }
+  body:not(:has(#pause-animations:checked)) .collaborations-list { display: flex; }
+  body:not(:has(#pause-animations:checked)) .collaborations-list li { width: clamp(10rem, 18vw, 15rem); border-inline-end: 1px solid var(--color-border); }
+  .collaborations-viewport:hover .collaborations-track { animation-play-state: paused; }
+}
+
+@keyframes collaborations-scroll { to { transform: translateX(-50%); } }
 @media (max-width: 1240px) {
   .desktop-nav { display: none; }
   .mobile-menu { display: block; }
@@ -167,8 +174,6 @@ button:disabled { opacity: 0.6; cursor: default; }
   .research-card { padding: 1.25rem; }
   .scene-viewport { min-height: 220px; }
   .publication-feature { gap: 1rem; }
-  .stage-controls { gap: 0.35rem; }
-  .stage-controls span { font-size: 0.75rem; padding-inline: 0.5rem; }
   .collaboration .actions { flex-direction: column; align-items: stretch; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -176,7 +181,6 @@ button:disabled { opacity: 0.6; cursor: default; }
   button:active, .button:active { transform: none; }
 }
 @media (forced-colors: active) {
-  .stage-controls input:checked + span { border: 3px solid Highlight; }
   .poster-point, .poster-gold { fill: CanvasText; }
   .poster-scan, .brain-poster { stroke: CanvasText; }
 }

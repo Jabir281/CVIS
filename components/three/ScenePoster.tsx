@@ -1,6 +1,6 @@
-import { pointPositions, type SceneKind, type Stage } from './geometry';
+import { pointPositions, type SceneKind } from './geometry';
 
-export function ScenePoster({ kind, stage }: { kind: SceneKind; stage: Stage }) {
+export function ScenePoster({ kind }: { kind: SceneKind }) {
   if (kind === 'brain') return (
     <svg viewBox="0 0 360 300" role="img" aria-label="Illustrative brain diagram with two hemispheres and a brainstem">
       <g className="brain-poster" strokeWidth="2">
@@ -14,9 +14,9 @@ export function ScenePoster({ kind, stage }: { kind: SceneKind; stage: Stage }) 
       </g>
     </svg>
   );
-  const coordinates = pointPositions(kind, stage);
+  const coordinates = pointPositions(kind);
   return (
-    <svg viewBox="0 0 500 460" role="img" aria-label={kind === 'hero' ? 'Illustrative volumetric point cloud and golden scanning plane' : ['Observe: samples arranged on a sensor plane', 'Understand: samples form a three-dimensional volume', 'Apply: samples form a tapered spatial helix'][stage]}>
+    <svg viewBox="0 0 500 460" role="img" aria-label={kind === 'hero' ? 'Illustrative volumetric point cloud and golden scanning plane' : 'Points arranged in a tapered spatial helix'}>
       <g className="poster-grid" fill="none"><ellipse cx="250" cy="230" rx="170" ry="180" /><path d="M60 230H440M250 40V420M130 80L370 380M370 80L130 380" /></g>
       {Array.from({ length: coordinates.length / 9 }, (_, index) => {
         const offset = index * 9;

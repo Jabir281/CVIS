@@ -33,18 +33,61 @@ test('mobile navigation supports Escape, focus return and route close', async ({
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).not.toBeVisible();
 });
 
-test('goal stages, reduced motion and scene unmount/remount', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('all 3D views animate without controls and retain manual rotation', async ({ page }) => {
+  await page.addInitScript(() => {
+    const prototype = WebGL2RenderingContext.prototype;
+    const locate = prototype.getUniformLocation;
+    const upload = prototype.uniformMatrix4fv;
+    const modelViews = new WeakSet<WebGLUniformLocation>();
+    prototype.getUniformLocation = function (program, name) {
+      const location = locate.call(this, program, name);
+      if (location && name === 'modelViewMatrix') modelViews.add(location);
+      return location;
+    };
+    prototype.uniformMatrix4fv = function (location, transpose, values, sourceOffset, sourceLength) {
+      if (location && modelViews.has(location) && this.canvas instanceof HTMLCanvasElement) {
+        // Capture the rendered orientation without forcing a GPU readback on each assertion.
+        const matrix = values instanceof Float32Array ? values : Array.from(values);
+        const offset = sourceOffset ?? 0;
+        this.canvas.dataset.testOrientation = [0, 2, 8, 10].map((index) => matrix[offset + index]).join(',');
+      }
+      upload.call(this, location, transpose, values, sourceOffset, sourceLength);
+    };
+  });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
+  for (const kind of ['hero', 'goal', 'brain']) {
+    const figure = page.locator(`.scene-${kind}`);
+    const canvas = figure.locator('canvas');
+    await figure.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+    await expect(figure.locator('.scene-viewport')).toHaveAttribute('data-state', 'ready');
+    await expect(figure.getByRole('button')).toHaveCount(0);
+    await expect(figure.getByRole('radio')).toHaveCount(0);
+    await expect(canvas).toHaveAttribute('data-test-orientation', /,/);
+    const before = await canvas.getAttribute('data-test-orientation');
+    await expect.poll(() => canvas.getAttribute('data-test-orientation')).not.toBe(before);
+  }
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   const goal = page.locator('.scene-goal');
-  await goal.scrollIntoViewIfNeeded();
-  await expect(goal.locator('.scene-viewport')).toHaveAttribute('data-state', /ready|failed/);
-  await goal.getByLabel('02 Understand').check();
-  await expect(goal.getByLabel('02 Understand')).toBeChecked();
-  await expect(goal.locator('.scene-description')).toContainText('three-dimensional volume');
-  await goal.getByLabel('03 Apply').check();
-  await expect(goal.locator('.scene-description')).toContainText('spatial helix');
-  await expect(page.getByRole('button', { name: 'Pause', exact: true })).toHaveCount(0);
+  await goal.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+  const canvas = goal.locator('canvas');
+  await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+  const still = await canvas.getAttribute('data-test-orientation');
+  await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
+  await expect(canvas).toHaveAttribute('data-test-orientation', still ?? '');
+  await goal.getByRole('group', { name: 'Spatial helix view' }).press('ArrowRight');
+  await expect(canvas).not.toHaveAttribute('data-test-orientation', still ?? '');
+  const beforeDrag = await canvas.getAttribute('data-test-orientation');
+  const box = await canvas.boundingBox();
+  expect(box).toBeTruthy();
+  if (!box) throw new Error('Scene canvas is missing');
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 45, box.y + box.height / 2);
+  await page.mouse.up();
+  await expect(canvas).not.toHaveAttribute('data-test-orientation', beforeDrag ?? '');
+
   await page.getByRole('link', { name: 'Explore this area' }).first().click();
   await expect(page.locator('canvas')).toHaveCount(0);
   await page.getByRole('link', { name: 'All research areas' }).click();
@@ -52,7 +95,7 @@ test('goal stages, reduced motion and scene unmount/remount', async ({ page }) =
   await expect(page.locator('.scene-hero canvas')).toHaveCount(1);
 });
 
-test('WebGL failure keeps the poster and functional stage selection', async ({ page }) => {
+test('WebGL failure shows the final helix poster without controls', async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
@@ -66,9 +109,48 @@ test('WebGL failure keeps the poster and functional stage selection', async ({ p
   const goal = page.locator('.scene-goal');
   await goal.scrollIntoViewIfNeeded();
   await expect(goal.locator('.scene-viewport')).toHaveAttribute('data-state', 'failed');
-  await goal.getByLabel('03 Apply').check();
-  await expect(goal.getByRole('img')).toHaveAccessibleName(/Apply/);
-  await expect(goal.getByRole('button', { name: 'Retry 3D' })).toBeVisible();
+  await expect(goal.getByRole('img')).toHaveAccessibleName(/tapered spatial helix/);
+  await expect(goal.getByRole('button')).toHaveCount(0);
+  await expect(goal.locator('canvas')).toHaveCount(0);
+});
+
+test('collaborations loop left and offer a complete static list with either motion preference', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('/');
+  const section = page.getByRole('region', { name: 'Collaborations' });
+  await expect(page.locator('#people + #collaborations')).toBeVisible();
+  await expect(section.getByRole('listitem')).toHaveCount(6);
+  await expect(section.getByRole('button')).toHaveCount(0);
+  const track = section.locator('.collaborations-track');
+  const left = await track.evaluate((element) => element.getBoundingClientRect().left);
+  await expect.poll(() => track.evaluate((element) => element.getBoundingClientRect().left)).toBeLessThan(left);
+  const seam = await track.evaluate((element) => {
+    const [animation] = element.getAnimations();
+    const [original, duplicate] = element.children;
+    animation.currentTime = 0;
+    const start = original.getBoundingClientRect().left;
+    animation.currentTime = Number(animation.effect?.getComputedTiming().duration) - 1;
+    return Math.abs(duplicate.getBoundingClientRect().left - start);
+  });
+  expect(seam).toBeLessThan(1);
+
+  const pause = page.getByRole('checkbox', { name: 'Pause page animations' });
+  await pause.check();
+  await expect(track).toHaveCSS('animation-name', 'none');
+  await expect(section.locator('.collaborations-copy')).toBeHidden();
+  const hero = page.locator('.scene-hero');
+  await hero.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+  const canvas = hero.locator('canvas');
+  await expect(canvas).toBeVisible();
+  const still = await canvas.screenshot();
+  expect((await canvas.screenshot()).equals(still)).toBe(true);
+  await pause.uncheck();
+  await expect(track).toHaveCSS('animation-name', 'collaborations-scroll');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(track).toHaveCSS('animation-name', 'none');
+  await expect(section.getByRole('listitem')).toHaveCount(6);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test('no-JavaScript visitors retain text, navigation and static illustrations', async ({ browser }) => {
@@ -79,6 +161,8 @@ test('no-JavaScript visitors retain text, navigation and static illustrations', 
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Advancing the Science of Visual Intelligence' })).toBeVisible();
   await expect(page.locator('.scene-poster svg')).toHaveCount(3);
+  await expect(page.locator('.scene-goal').getByRole('img')).toHaveAccessibleName(/tapered spatial helix/);
+  await expect(page.getByRole('region', { name: 'Collaborations' }).getByRole('listitem')).toHaveCount(6);
   await expect(page.locator('form')).toHaveCount(0);
   await context.close();
 });

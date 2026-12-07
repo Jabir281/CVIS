@@ -16,6 +16,7 @@ export type Site = {
   research: Research[];
   publication: { title: string; sourceUrl: string; status: 'draft'; notice: string };
   facilities: string[];
+  collaborations: { sourceUrl: string; institutions: string[] };
   legacyContact: string;
   legacyJoin: string;
 };
@@ -28,7 +29,6 @@ export type Goal = {
   eyebrow: string;
   title: string;
   paragraphs: string[];
-  stages: string[];
 };
 
 function record(value: unknown): Record<string, unknown> {
@@ -61,6 +61,11 @@ export function parseSite(input: unknown): Site {
   const value = record(input);
   const hero = record(value.hero);
   const publication = record(value.publication);
+  const collaborations = record(value.collaborations);
+  const institutions = list(collaborations.institutions, 12).map((entry) => text(entry, 100));
+  if (institutions.length < 2 || new Set(institutions).size !== institutions.length) {
+    throw new Error('Expected distinct collaboration institutions');
+  }
   const media = record(value.media);
   const portraits = record(media.portraits);
   const cloudinaryAsset = (candidate: unknown): string => {
@@ -95,19 +100,18 @@ export function parseSite(input: unknown): Site {
     }),
     publication: { title: text(publication.title), sourceUrl: safeSource(publication.sourceUrl), status: draft(publication.status), notice: text(publication.notice) },
     facilities: list(value.facilities, 10).map((item) => text(item, 100)),
+    collaborations: { sourceUrl: safeSource(collaborations.sourceUrl), institutions },
     legacyContact: safeSource(value.legacyContact), legacyJoin: safeSource(value.legacyJoin),
   };
 }
 export function parseGoal(input: unknown): Goal {
   const value = record(input);
   if (value.approvalStatus !== 'NEEDS_APPROVAL') throw new Error('Goal approval must remain pending');
-  const stages = list(value.stages, 3).map((item) => text(item, 30));
-  if (stages.join('|') !== 'Observe|Understand|Apply') throw new Error('Invalid goal stages');
   const reviewNotice = text(value.reviewNotice);
   if (!reviewNotice.includes('pending CVIS review')) throw new Error('Missing editorial review notice');
   return {
     id: text(value.id), status: draft(value.status), approvalStatus: 'NEEDS_APPROVAL', source: text(value.source), reviewNotice,
-    eyebrow: text(value.eyebrow), title: text(value.title), paragraphs: list(value.paragraphs, 10).map((item) => text(item)), stages,
+    eyebrow: text(value.eyebrow), title: text(value.title), paragraphs: list(value.paragraphs, 10).map((item) => text(item)),
   };
 }
 

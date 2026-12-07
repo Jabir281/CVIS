@@ -38,6 +38,17 @@
     "notice": "Legacy article title retained for migration review. Authors, venue, year, DOI and results have not been verified; citation and download actions are withheld."
   },
   "facilities": ["Research spaces", "Computing resources", "Imaging & experimental equipment", "Collaborative workspaces"],
+  "collaborations": {
+    "sourceUrl": "https://cvis.bracu.ac.bd/",
+    "institutions": [
+      "University of California, Riverside",
+      "The University of Queensland",
+      "Gallaudet University",
+      "Teesside University",
+      "Chungbuk National University",
+      "Kyung Hee University"
+    ]
+  },
   "legacyContact": "https://cvis.bracu.ac.bd/contact/",
   "legacyJoin": "https://cvis.bracu.ac.bd/join-us/"
 }

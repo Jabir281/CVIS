@@ -1,20 +1,17 @@
 import * as THREE from 'three';
-import { morphPoints, pointPositions, randomSequence, type SceneKind, type Stage } from './geometry';
+import { pointPositions, randomSequence, type SceneKind } from './geometry';
 
 export type Palette = { blue: string; secondary: string; pale: string; yellow: string; white: string; brain: string; cerebellum: string; stem: string };
 export type Model = {
   root: THREE.Group;
-  update: (time: number, delta: number) => void;
-  stage: (stage: Stage, instant: boolean) => void;
-  reset: () => void;
+  update: (time: number) => void;
 };
 
 export function createModel(kind: SceneKind, palette: Palette): Model {
   if (kind === 'brain') return brainModel(palette);
   const root = new THREE.Group();
   const positions: Float32Array = pointPositions(kind);
-  const originals = positions.slice();
-  let targets: Float32Array = new Float32Array(positions);
+  const originals = kind === 'hero' ? positions.slice() : null;
   const colors = new Float32Array(positions.length);
   const random = randomSequence(7);
   const blue = new THREE.Color(palette.blue);
@@ -37,45 +34,39 @@ export function createModel(kind: SceneKind, palette: Palette): Model {
   root.add(cloud);
   const cage = new THREE.Mesh(
     new THREE.IcosahedronGeometry(kind === 'hero' ? 19.5 : 17, kind === 'hero' ? 2 : 1),
-    new THREE.MeshBasicMaterial({ color: palette.secondary, wireframe: true, transparent: true, opacity: kind === 'hero' ? 0.28 : 0 }),
+    new THREE.MeshBasicMaterial({ color: palette.secondary, wireframe: true, transparent: true, opacity: kind === 'hero' ? 0.28 : 0.35 }),
   );
   root.add(cage);
   const ring = new THREE.Mesh(
     new THREE.RingGeometry(kind === 'hero' ? 22 : 18, kind === 'hero' ? 22.6 : 18.5, 64),
-    new THREE.MeshBasicMaterial({ color: palette.yellow, transparent: true, opacity: 0.55, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ color: palette.yellow, transparent: true, opacity: kind === 'hero' ? 0.55 : 0.45, side: THREE.DoubleSide }),
   );
   root.add(ring);
-  const plane = new THREE.Mesh(new THREE.PlaneGeometry(38, 38), new THREE.MeshBasicMaterial({ color: palette.yellow, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false }));
-  if (kind === 'hero') {
+  const plane = originals
+    ? new THREE.Mesh(new THREE.PlaneGeometry(38, 38), new THREE.MeshBasicMaterial({ color: palette.yellow, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false }))
+    : null;
+  if (plane) {
     plane.rotation.x = ring.rotation.x = Math.PI / 2;
     root.add(plane);
     const box = new THREE.BoxGeometry(40, 40, 40);
     const edges = new THREE.EdgesGeometry(box);
     box.dispose();
     root.add(new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: palette.blue, transparent: true, opacity: 0.25 })));
-  } else { plane.geometry.dispose(); plane.material.dispose(); }
+  }
   return {
     root,
-    update(time, delta) {
-      if (kind === 'hero') {
+    update(time) {
+      if (plane && originals) {
         plane.position.y = ring.position.y = Math.sin(time * 1.2) * 14;
         for (let i = 0; i < positions.length; i += 3) {
           const wave = Math.sin(time * 1.8 + originals[i] * 0.18 + originals[i + 1] * 0.12) * 0.6;
           for (let axis = 0; axis < 3; axis++) positions[i + axis] = originals[i + axis] * (1 + wave / 24);
         }
-      } else morphPoints(positions, targets, delta, false);
-      geometry.attributes.position.needsUpdate = true;
+        geometry.attributes.position.needsUpdate = true;
+      }
       ring.rotation.z = time * 0.3;
       cage.rotation.y = -time * 0.06;
     },
-    stage(stage, instant) {
-      if (kind !== 'goal') return;
-      targets = pointPositions('goal', stage);
-      cage.material.opacity = stage === 2 ? 0.35 : stage === 1 ? 0.12 : 0;
-      ring.material.opacity = stage === 0 ? 0.6 : stage === 1 ? 0.25 : 0.45;
-      if (instant) { morphPoints(positions, targets, 0, true); geometry.attributes.position.needsUpdate = true; }
-    },
-    reset() { root.rotation.set(0, 0, 0); },
   };
 }
 
@@ -114,5 +105,5 @@ function brainModel(palette: Palette): Model {
   accent.position.set(4.8, 2.2, 2.5);
   root.add(accent);
   root.rotation.x = 0.1;
-  return { root, update() {}, stage() {}, reset() { root.rotation.set(0.1, 0, 0); } };
+  return { root, update() {} };
 }

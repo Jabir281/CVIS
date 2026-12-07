@@ -1,31 +1,22 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { pointPositions, morphPoints } from '../components/three/geometry.ts';
+import { pointPositions } from '../components/three/geometry.ts';
 import { createFrameLoop } from '../components/three/frame-loop.ts';
 
-test('reference scenes have finite, deterministic points and distinct stage geometry', () => {
+test('reference scenes have deterministic volumetric points and one tapered pipeline helix', () => {
   const hero = pointPositions('hero');
   assert.equal(hero.length, 3200 * 3);
   assert.deepEqual(hero, pointPositions('hero'));
-  const stages = [0, 1, 2].map((stage) => pointPositions('goal', stage));
-  for (const points of [hero, ...stages]) assert.ok(points.every(Number.isFinite));
-  for (const points of stages) assert.equal(points.length, 1200 * 3);
-  const maxZ = (points) => Math.max(...points.filter((_, index) => index % 3 === 2).map(Math.abs));
-  assert.ok(maxZ(stages[0]) <= 1.8);
-  assert.ok(maxZ(stages[1]) > 15);
-  assert.notDeepEqual(stages[1], stages[2]);
-});
-
-test('morphing keeps the same buffer and reduced-motion changes are immediate', () => {
-  const current = pointPositions('goal', 0);
-  const target = pointPositions('goal', 1);
-  const original = current.slice();
-  morphPoints(current, target, 1 / 60, false);
-  assert.notDeepEqual(current, original);
-  assert.notDeepEqual(current, target);
-  morphPoints(current, target, 0, true);
-  assert.deepEqual(current, target);
-  assert.throws(() => morphPoints(current, new Float32Array(3), 1, false));
+  const helix = pointPositions('goal');
+  assert.equal(helix.length, 1200 * 3);
+  assert.deepEqual(helix, pointPositions('goal'));
+  for (const points of [hero, helix]) assert.ok(points.every(Number.isFinite));
+  for (const index of [0, 100, 600, 1199]) {
+    const [x, y, z] = helix.slice(index * 3, index * 3 + 3);
+    assert.ok(Math.abs(Math.hypot(x, z) - (6 + index / 1200 * 16)) < 0.00001);
+    assert.ok(Math.abs(y - (index / 1200 - 0.5) * 32) < 0.00001);
+  }
+  assert.ok(Math.abs(helix[3 * 44 + 2]) > 6);
 });
 
 test('offscreen/hidden/paused lifecycle has one loop and teardown cancels it', () => {

@@ -33,7 +33,14 @@ test('preview claims cannot silently become published or lose the review notice'
   assert.throws(() => parseSite({ ...raw, hero: { ...raw.hero, status: 'published' } }));
   assert.throws(() => parseGoal({ ...goal, approvalStatus: 'APPROVED' }));
   assert.throws(() => parseGoal({ ...goal, reviewNotice: 'Official laboratory mission' }));
-  assert.throws(() => parseGoal({ ...goal, stages: ['Apply', 'Observe', 'Understand'] }));
+});
+
+test('collaboration provenance and distinct plain-text names are required', () => {
+  const { collaborations } = parseSite(raw);
+  assert.equal(collaborations.institutions.length, 6);
+  assert.throws(() => parseSite({ ...raw, collaborations: { ...collaborations, sourceUrl: 'https://example.com/' } }));
+  assert.throws(() => parseSite({ ...raw, collaborations: { ...collaborations, institutions: ['Same name', 'Same name'] } }), /distinct/);
+  assert.throws(() => parseSite({ ...raw, collaborations: { ...collaborations, institutions: ['One', '<b>Two</b>'] } }));
 });
 
 test('faculty records have distinct routes, portrait references and Scholar bibliographies', () => {

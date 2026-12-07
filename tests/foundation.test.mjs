@@ -56,13 +56,12 @@ test('approved foreground/background and control boundary token pairs meet contr
   }
 });
 
-test('goal copy remains explicitly pending review with the required stage order', async () => {
+test('goal copy remains explicitly pending review', async () => {
   const goal = JSON.parse(await readFile(resolve(root, 'content/goal.json'), 'utf8'));
   assert.equal(goal.status, 'draft');
   assert.equal(goal.approvalStatus, 'NEEDS_APPROVAL');
   assert.match(goal.reviewNotice, /pending CVIS review/);
   assert.match(goal.reviewNotice, /not an officially approved/);
-  assert.deepEqual(goal.stages, ['Observe', 'Understand', 'Apply']);
   assert.equal(goal.paragraphs.length, 3);
   assert.doesNotMatch(JSON.stringify(goal), /\p{Extended_Pictographic}/u);
 });
