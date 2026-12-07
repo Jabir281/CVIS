@@ -1,7 +1,12 @@
 import { site } from '../../lib/content';
+import { CollaborationLogo } from './CollaborationLogo';
 
 export function Collaborations() {
-  const { institutions } = site.collaborations;
+  const logos = site.media.collaborationLogos.map((logo) => (
+    <li key={logo.name}>
+      <CollaborationLogo {...logo} />
+    </li>
+  ));
 
   return (
     <section
@@ -11,18 +16,13 @@ export function Collaborations() {
     >
       <div className="container">
         <h2 id="collaborations-title">Collaborations</h2>
-        <p className="note">Universities listed on the original CVIS site.</p>
         <div className="collaborations-viewport">
           <div className="collaborations-track">
             <ul className="collaborations-list" role="list">
-              {institutions.map((name) => (
-                <li key={name}>{name}</li>
-              ))}
+              {logos}
             </ul>
             <ul className="collaborations-list collaborations-copy" aria-hidden="true">
-              {institutions.map((name) => (
-                <li key={name}>{name}</li>
-              ))}
+              {logos}
             </ul>
           </div>
         </div>

@@ -35,12 +35,18 @@ test('preview claims cannot silently become published or lose the review notice'
   assert.throws(() => parseGoal({ ...goal, reviewNotice: 'Official laboratory mission' }));
 });
 
-test('collaboration provenance and distinct plain-text names are required', () => {
-  const { collaborations } = parseSite(raw);
-  assert.equal(collaborations.institutions.length, 6);
+test('collaboration marks require trusted media, distinct names and pending reuse approval', () => {
+  const { collaborations, media } = parseSite(raw);
+  const logos = media.collaborationLogos;
+  assert.equal(logos.length, 6);
+  assert.equal(collaborations.logoReuse, 'NEEDS_APPROVAL');
+  const validate = (collaborationLogos) => parseSite({ ...raw, media: { ...media, collaborationLogos } });
   assert.throws(() => parseSite({ ...raw, collaborations: { ...collaborations, sourceUrl: 'https://example.com/' } }));
-  assert.throws(() => parseSite({ ...raw, collaborations: { ...collaborations, institutions: ['Same name', 'Same name'] } }), /distinct/);
-  assert.throws(() => parseSite({ ...raw, collaborations: { ...collaborations, institutions: ['One', '<b>Two</b>'] } }));
+  assert.throws(() => parseSite({ ...raw, collaborations: { ...collaborations, logoReuse: 'APPROVED' } }), /pending/);
+  assert.throws(() => validate([logos[0], { ...logos[1], name: logos[0].name }]), /distinct/);
+  assert.throws(() => validate([logos[0], { ...logos[1], src: logos[0].src }]), /distinct/);
+  assert.throws(() => validate([logos[0], { ...logos[1], name: '<b>Two</b>' }]), /plain-text/);
+  assert.throws(() => validate([logos[0], { ...logos[1], src: 'https://example.com/logo.png' }]), /Cloudinary/);
 });
 
 test('faculty records have distinct routes, portrait references and Scholar bibliographies', () => {

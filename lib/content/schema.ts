@@ -9,14 +9,18 @@ export type Site = {
   name: string;
   fullName: string;
   institution: string;
-  media: { logo: string; portraits: { asa: string; gra: string } };
+  media: {
+    logo: string;
+    portraits: { asa: string; gra: string };
+    collaborationLogos: { name: string; src: string }[];
+  };
   previewNotice: string;
   hero: { title: string; summary: string; status: 'draft' };
   navigation: { label: string; href: string }[];
   research: Research[];
   publication: { title: string; sourceUrl: string; status: 'draft'; notice: string };
   facilities: string[];
-  collaborations: { sourceUrl: string; institutions: string[] };
+  collaborations: { sourceUrl: string; logoReuse: 'NEEDS_APPROVAL' };
   legacyContact: string;
   legacyJoin: string;
 };
@@ -62,9 +66,8 @@ export function parseSite(input: unknown): Site {
   const hero = record(value.hero);
   const publication = record(value.publication);
   const collaborations = record(value.collaborations);
-  const institutions = list(collaborations.institutions, 12).map((entry) => text(entry, 100));
-  if (institutions.length < 2 || new Set(institutions).size !== institutions.length) {
-    throw new Error('Expected distinct collaboration institutions');
+  if (collaborations.logoReuse !== 'NEEDS_APPROVAL') {
+    throw new Error('Collaboration logo reuse is pending institutional approval');
   }
   const media = record(value.media);
   const portraits = record(media.portraits);
@@ -86,10 +89,21 @@ export function parseSite(input: unknown): Site {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) throw new Error('Invalid research ID');
     return { id, title: text(row.title, 200), summary: text(row.summary), tags: list(row.tags, 10).map((tag) => text(tag, 80)), status: draft(row.status) };
   });
+  const collaborationLogos = list(media.collaborationLogos, 12).map((entry) => {
+    const item = record(entry);
+    return { name: text(item.name, 100), src: cloudinaryAsset(item.src) };
+  });
+  if (
+    collaborationLogos.length < 2 ||
+    new Set(collaborationLogos.map(({ name }) => name)).size !== collaborationLogos.length ||
+    new Set(collaborationLogos.map(({ src }) => src)).size !== collaborationLogos.length
+  ) {
+    throw new Error('Expected distinct collaboration institutions and logos');
+  }
   if (new Set(research.map((item) => item.id)).size !== research.length) throw new Error('Duplicate research ID');
   return {
     name: text(value.name), fullName: text(value.fullName), institution: text(value.institution), previewNotice: text(value.previewNotice),
-    media: { logo: cloudinaryAsset(media.logo), portraits: { asa: cloudinaryAsset(portraits.asa), gra: cloudinaryAsset(portraits.gra) } },
+    media: { logo: cloudinaryAsset(media.logo), portraits: { asa: cloudinaryAsset(portraits.asa), gra: cloudinaryAsset(portraits.gra) }, collaborationLogos },
     hero: { title: text(hero.title), summary: text(hero.summary), status: draft(hero.status) },
     research,
     navigation: list(value.navigation, 10).map((item) => {
@@ -100,7 +114,7 @@ export function parseSite(input: unknown): Site {
     }),
     publication: { title: text(publication.title), sourceUrl: safeSource(publication.sourceUrl), status: draft(publication.status), notice: text(publication.notice) },
     facilities: list(value.facilities, 10).map((item) => text(item, 100)),
-    collaborations: { sourceUrl: safeSource(collaborations.sourceUrl), institutions },
+    collaborations: { sourceUrl: safeSource(collaborations.sourceUrl), logoReuse: collaborations.logoReuse },
     legacyContact: safeSource(value.legacyContact), legacyJoin: safeSource(value.legacyJoin),
   };
 }

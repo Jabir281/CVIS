@@ -121,16 +121,26 @@ button:disabled { opacity: 0.6; cursor: default; }
 .motion-preference input { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--color-blue); }
 
 .research-collaborations { padding-block: clamp(2.5rem, 4vw, 4rem); }
-.research-collaborations h2 { margin-bottom: var(--space-2); }
-.collaborations-viewport { overflow: hidden; border-block: 1px solid var(--color-border); background: var(--color-background); }
-.collaborations-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); margin: 0; padding: 0; list-style: none; }
-.collaborations-list li { display: grid; place-items: center; min-height: 5.5rem; padding: var(--space-3) var(--space-4); color: var(--color-blue); text-align: center; font-weight: 700; }
+.research-collaborations h2 { margin-bottom: clamp(1rem, 3vw, 2rem); }
+.collaborations-viewport { overflow: hidden; }
+.collaborations-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.collaborations-list li { display: grid; place-items: center; min-height: 7rem; padding: var(--space-3) var(--space-4); color: var(--color-blue); text-align: center; font-weight: 700; }
+.collaborations-list picture { display: block; width: min(100%, 8rem); }
+.collaborations-list img { display: block; width: 100%; height: clamp(4.5rem, 6vw, 5.5rem); object-fit: contain; }
 .collaborations-copy { display: none; }
+
+@media (max-width: 900px) {
+  .collaborations-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .collaborations-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   body:not(:has(#pause-animations:checked)) .collaborations-track { display: flex; width: max-content; animation: collaborations-scroll 45s linear infinite; }
   body:not(:has(#pause-animations:checked)) .collaborations-list { display: flex; }
-  body:not(:has(#pause-animations:checked)) .collaborations-list li { width: clamp(10rem, 18vw, 15rem); border-inline-end: 1px solid var(--color-border); }
+  body:not(:has(#pause-animations:checked)) .collaborations-list li { flex: none; width: clamp(9.5rem, 16vw, 14rem); }
   .collaborations-viewport:hover .collaborations-track { animation-play-state: paused; }
 }
 

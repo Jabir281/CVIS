@@ -7,7 +7,15 @@
     "portraits": {
       "asa": "https://res.cloudinary.com/ttja25gl/image/upload/f_auto,q_auto,w_480/v1796551367/asa.png",
       "gra": "https://res.cloudinary.com/ttja25gl/image/upload/f_auto,q_auto,w_480/v1796551369/gra.png"
-    }
+    },
+    "collaborationLogos": [
+      { "name": "University of California, Riverside", "src": "https://res.cloudinary.com/ttja25gl/image/upload/f_auto,q_auto,c_limit,w_172,h_172/v1796634629/uc-riverside.png" },
+      { "name": "The University of Queensland", "src": "https://res.cloudinary.com/ttja25gl/image/upload/f_auto,q_auto,c_limit,w_172,h_172/v1796634629/university-of-queensland.png" },
+      { "name": "Gallaudet University", "src": "https://res.cloudinary.com/ttja25gl/image/upload/f_auto,q_auto,c_limit,w_172,h_172/v1796634710/gallaudet-university.png" },
+      { "name": "Teesside University", "src": "https://res.cloudinary.com/ttja25gl/image/upload/f_auto,q_auto,c_limit,w_172,h_172/v1796634629/teesside-university.png" },
+      { "name": "Chungbuk National University", "src": "https://res.cloudinary.com/ttja25gl/image/upload/f_auto,q_auto,c_limit,w_172,h_172/v1796634629/chungbuk-national-university.png" },
+      { "name": "Kyung Hee University", "src": "https://res.cloudinary.com/ttja25gl/image/upload/f_auto,q_auto,c_limit,w_172,h_172/v1796634629/kyung-hee-university.png" }
+    ]
   },
   "previewNotice": "Development preview · Content and institutional identity pending CVIS review",
   "hero": {
@@ -40,14 +48,7 @@
   "facilities": ["Research spaces", "Computing resources", "Imaging & experimental equipment", "Collaborative workspaces"],
   "collaborations": {
     "sourceUrl": "https://cvis.bracu.ac.bd/",
-    "institutions": [
-      "University of California, Riverside",
-      "The University of Queensland",
-      "Gallaudet University",
-      "Teesside University",
-      "Chungbuk National University",
-      "Kyung Hee University"
-    ]
+    "logoReuse": "NEEDS_APPROVAL"
   },
   "legacyContact": "https://cvis.bracu.ac.bd/contact/",
   "legacyJoin": "https://cvis.bracu.ac.bd/join-us/"

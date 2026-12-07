@@ -125,15 +125,30 @@ test('collaborations loop left and offer a complete static list with either moti
   const track = section.locator('.collaborations-track');
   const left = await track.evaluate((element) => element.getBoundingClientRect().left);
   await expect.poll(() => track.evaluate((element) => element.getBoundingClientRect().left)).toBeLessThan(left);
-  const seam = await track.evaluate((element) => {
+  const loops = await track.evaluate((element) => {
     const [animation] = element.getAnimations();
     const [original, duplicate] = element.children;
-    animation.currentTime = 0;
-    const start = original.getBoundingClientRect().left;
-    animation.currentTime = Number(animation.effect?.getComputedTiming().duration) - 1;
-    return Math.abs(duplicate.getBoundingClientRect().left - start);
+    const duration = Number(animation.effect?.getComputedTiming().duration);
+    animation.pause();
+    return [1, 2, 3].map((cycle) => {
+      animation.currentTime = (cycle - 1) * duration;
+      const start = original.getBoundingClientRect().left;
+      animation.currentTime = (cycle - 0.75) * duration;
+      const firstQuarter = original.getBoundingClientRect().left;
+      animation.currentTime = (cycle - 0.5) * duration;
+      const secondQuarter = original.getBoundingClientRect().left;
+      animation.currentTime = cycle * duration - 1;
+      const beforeWrap = duplicate.getBoundingClientRect().left;
+      animation.currentTime = cycle * duration;
+      const afterWrap = original.getBoundingClientRect().left;
+      return { first: start - firstQuarter, second: firstQuarter - secondQuarter, seam: Math.abs(beforeWrap - afterWrap) };
+    });
   });
-  expect(seam).toBeLessThan(1);
+  for (const { first, second, seam } of loops) {
+    expect(first).toBeGreaterThan(0);
+    expect(Math.abs(first - second)).toBeLessThan(1);
+    expect(seam).toBeLessThan(1);
+  }
 
   const pause = page.getByRole('checkbox', { name: 'Pause page animations' });
   await pause.check();
@@ -151,6 +166,22 @@ test('collaborations loop left and offer a complete static list with either moti
   await expect(track).toHaveCSS('animation-name', 'none');
   await expect(section.getByRole('listitem')).toHaveCount(6);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('collaboration logos have accurate alternative text and restore names on error', async ({ page }) => {
+  await page.route('**/v1796634629/uc-riverside.png', (route) => route.abort());
+  await page.route('**/v1796634629/university-of-queensland.png', (route) =>
+    route.fulfill({
+      contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="9"/></svg>',
+    }),
+  );
+  await page.goto('/#collaborations');
+  const section = page.getByRole('region', { name: 'Collaborations' });
+  await expect(section.getByRole('listitem').first()).toHaveText('University of California, Riverside');
+  await expect(section.getByRole('img', { name: 'University of California, Riverside' })).toHaveCount(0);
+  await expect(section.getByRole('img', { name: 'The University of Queensland' })).toHaveCount(1);
+  await expect(section.locator('.collaborations-copy')).toHaveAttribute('aria-hidden', 'true');
 });
 
 test('no-JavaScript visitors retain text, navigation and static illustrations', async ({ browser }) => {

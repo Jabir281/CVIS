@@ -6,22 +6,22 @@ The figures use drag on desktop and horizontal drag on touch while preserving ve
 
 ## Collaboration content and marks
 
-The strip sits between Research Leadership and Laboratory Facilities. The [original CVIS homepage](https://cvis.bracu.ac.bd/) displays six collaboration images under its Collaborations heading. The development preview attributes the six institution names to that source. The separate list entries are stored in `content/site.json`.
+The strip sits between Research Leadership and Laboratory Facilities. The [original CVIS homepage](https://cvis.bracu.ac.bd/) is the source for the six listed institutions. The project owner supplied the Cloudinary logo mappings for the development preview. The validated image records and accessible names live in `content/site.json` under `media.collaborationLogos`.
 
-**BLOCKED for official publication.** Current collaboration status and reuse permission for the marks have not been confirmed. There are no approved copies in the repository. The preview uses plain institution names while this decision is open. The public reference lists these asset filenames, in order.
+**BLOCKED for official publication.** Current collaboration status and institutional reuse permission for the marks still need confirmation. The Cloudinary uploads were approved for this implementation preview. All six untransformed assets returned HTTP 200 and were visually matched to the institution names.
 
-| Institution | Legacy media filename |
-| --- | --- |
-| University of California, Riverside | `UC_Riverside_seal.png` |
-| The University of Queensland | `logo-uq-stacked-purple-rgb-400x312px.png` |
-| Gallaudet University | `gallaudet-university-300x300-1.jpg` |
-| Teesside University | `Teesside-Logo.jpg` |
-| Chungbuk National University | `Logo_for_Chungbuk_University.png` |
-| Kyung Hee University | `OGWl5Gk__400x400.jpg` |
+| Institution | Legacy media filename | Supplied Cloudinary original |
+| --- | --- | --- |
+| University of California, Riverside | `UC_Riverside_seal.png` | [Original](https://res.cloudinary.com/ttja25gl/image/upload/v1796634629/uc-riverside.png) |
+| The University of Queensland | `logo-uq-stacked-purple-rgb-400x312px.png` | [Original](https://res.cloudinary.com/ttja25gl/image/upload/v1796634629/university-of-queensland.png) |
+| Gallaudet University | `gallaudet-university-300x300-1.jpg` | [Original](https://res.cloudinary.com/ttja25gl/image/upload/v1796634710/gallaudet-university.png) |
+| Teesside University | `Teesside-Logo.jpg` | [Original](https://res.cloudinary.com/ttja25gl/image/upload/v1796634629/teesside-university.png) |
+| Chungbuk National University | `Logo_for_Chungbuk_University.png` | [Original](https://res.cloudinary.com/ttja25gl/image/upload/v1796634629/chungbuk-national-university.png) |
+| Kyung Hee University | `OGWl5Gk__400x400.jpg` | [Original](https://res.cloudinary.com/ttja25gl/image/upload/v1796634629/kyung-hee-university.png) |
 
-The CSS track translates left by exactly one list width. An identical second list keeps the boundary filled and is hidden from assistive technology. The page preference and reduced-motion mode expose the full set in a static grid. The section has no third-party image requests.
+The CSS track translates left by exactly one list width. An identical second list keeps the boundary filled and is hidden from assistive technology. The page preference and reduced-motion mode expose the full set in a static grid. Logos use Cloudinary automatic format and quality with a 172 × 172 pixel limit. CSS contains each logo inside a consistent area, so its original colors and proportions show on white. If an image fails, its institution name replaces it in the same item.
 
-## Browser verification
+## Scene-motion increment verification
 
 On Node 24.22.1, `npm run typecheck`, `npm run lint`, `npm run validate:content`, `npm test` (13 tests), `npm run build` and `git diff --check` passed.
 
@@ -32,7 +32,15 @@ Playwright ran against the production build on loopback with cached Chromium and
 - Verified right-to-left translation and a loop join within one pixel. At 390 pixels, reduced motion presented all six names once, with no horizontal page overflow. The checkbox in Accessibility information stopped the 3D motion and restored the static list. The homepage still presented the three posters and collaboration names with JavaScript disabled.
 - Desktop scene and strip captures and the mobile reduced-motion capture are in `.cache/motion-screenshots/`. Remaining human checks are real-device touch, screen-reader review and institutional approval of the six marks and collaboration claims.
 
-## Files changed
+## Collaboration logo verification
+
+The original and optimized Cloudinary URLs returned HTTP 200 for all six marks on 2026-12-07. Chromium decoded each optimized image and rendered it with `object-fit: contain`. The strip was inspected at 1440, 768 and 390 pixels with no horizontal page overflow. An accelerated browser run crossed three complete repeat boundaries with no uncovered track frames. A separate test measured three consecutive joins within one pixel and equal distances over equal intervals.
+
+With Node 24.22.1, `npm run typecheck`, `npm run lint`, `npm run validate:content`, `npm test` (13 tests), `npm run build` and `git diff --check` passed. All three targeted cached Chromium tests passed, covering the loop, global pause, reduced-motion layout, broken-image fallback, alternative text and no-JavaScript rendering. The full suite was outside this increment’s targeted run. The earlier homepage axe and unknown Research slug failures are recorded above.
+
+Screenshots are in `.cache/collaboration-logo-screenshots/`. The logo increment changed `features/home/Collaborations.tsx`, `features/home/CollaborationLogo.tsx`, `styles/global.css`, `content/site.json`, `lib/content/schema.ts`, `tests/content.test.mjs`, `tests/e2e/vertical-slice.spec.ts`, and this note.
+
+## Scene-motion increment files
 
 - Scene UI and rendering in `components/three/SceneFigure.tsx`, `ScenePoster.tsx`, `geometry.ts`, `renderer.ts` and `scenes.ts`.
 - Homepage composition and settings in `features/home/Collaborations.tsx`, `Community.tsx`, `Goal.tsx`, `Join.tsx` and `styles/global.css`.
